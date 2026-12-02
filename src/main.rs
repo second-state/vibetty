@@ -99,6 +99,17 @@ fn logger_init() -> anyhow::Result<flexi_logger::LoggerHandle> {
 #[tokio::main]
 async fn main() {
     dotenv::dotenv().ok();
+
+    // rustls 0.23:依赖树里 ring(reqwest 的 rustls-tls)和 aws-lc-rs(rumqttc 的
+    // use-rustls)两个 crypto 后端同时启用,此时裸 `ClientConfig::builder()` 会 panic
+    // ("no process-level CryptoProvider available")。rumqttc 的 mqtts:// 路径
+    // (Transport::tls_with_default_config)正是裸 builder,进程早期装 ring 作 process
+    // default 才能连;reqwest 自己显式选 provider,装不装都一样。重复装返回 Err,忽略。
+    // 889da88(vibetty update)把 reqwest 拉回树里起,v0.4.3-rc.1 之后的版本都受影响。
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .ok();
+
     let _logger = logger_init().expect("Failed to initialize logger");
 
     let cli = Cli::parse();

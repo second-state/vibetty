@@ -42,6 +42,10 @@ herdr-plugin = "0.1.8"
 # 接管 rumqttd 的 tracing 事件(它用 tracing,不是 log);见 main::logger_init 的 NullSubscriber。
 tracing = "0.1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+# 显式拿 rustls API:依赖树里 rustls 0.23 同时启用了 ring(reqwest)和 aws-lc-rs(rumqttc)
+# 两个 crypto 后端,裸 ClientConfig::builder() 会 panic——main() 里装 ring 为 process default
+# 用。见 main.rs 的 install_default 注释。
+rustls = { version = "0.23", features = ["ring"] }
 dialoguer = "0.12.0"
 console = "0.16.6"
 
