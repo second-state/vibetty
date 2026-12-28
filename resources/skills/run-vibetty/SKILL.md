@@ -1,6 +1,7 @@
 ---
 name: run-vibetty
-description: Share an interactive terminal session (claude / shell / any CLI) over MQTT in real time to remote devices (ESP32 / MCU, etc.). Two routes: inside Herdr, trigger the vibetty plugin share action on the focused agent pane; otherwise start vibetty in a background tmux session. Covers prerequisites, the start commands, verification, and common pitfalls (a PTY command must be passed; [mqtt] must be configured first).
+description: >-
+  Share an interactive terminal session (claude / shell / any CLI) over MQTT in real time to remote devices (ESP32 / MCU, etc.). Two routes: inside Herdr, trigger the vibetty plugin share action on the focused agent pane; otherwise start vibetty in a background tmux session. Covers prerequisites, the start commands, verification, and common pitfalls (a PTY command must be passed; [mqtt] must be configured first).
 ---
 
 # Share a terminal session over MQTT
